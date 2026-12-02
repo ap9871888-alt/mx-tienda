@@ -85,7 +85,7 @@ export function ModularTraffic ({ night, density = 1, riders = 0, active = true,
       // Se coloca dentro del mundo sobre la zona visible y se le da la resolución justa para verse nítido.
       const r = cv.parentElement!.getBoundingClientRect(); const sc = r.width / W || 1
       const view = { x0: Math.max(0, -r.left / sc - 60), y0: Math.max(0, -r.top / sc - 80), x1: Math.min(W, (innerWidth - r.left) / sc + 60), y1: Math.min(H, (innerHeight - r.top) / sc + 80) }
-      const k = Math.min(2, devicePixelRatio || 1) * sc
+      const k = Math.min(1.5, devicePixelRatio || 1) * sc
       const pw = Math.max(1, Math.round((view.x1 - view.x0) * k)); const ph = Math.max(1, Math.round((view.y1 - view.y0) * k))
       if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph }
       cv.style.left = `${view.x0 / W * 100}%`; cv.style.top = `${view.y0 / H * 100}%`; cv.style.width = `${(view.x1 - view.x0) / W * 100}%`; cv.style.height = `${(view.y1 - view.y0) / H * 100}%`

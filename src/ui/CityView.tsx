@@ -181,7 +181,7 @@ export function CityView () {
   // solo se montan los edificios cerca de la pantalla: el iPhone no aguanta cientos de imágenes grandes a la vez
   const vw0 = box.current?.clientWidth ?? innerWidth; const vh0 = box.current?.clientHeight ?? innerHeight; const cc = cam.current
   const vx0 = (-cc.x / cc.s) / W * 100; const vx1 = ((vw0 - cc.x) / cc.s) / W * 100; const vy0 = (-cc.y / cc.s) / H * 100; const vy1 = ((vh0 - cc.y) / cc.s) / H * 100
-  const mg = prefs.lite ? 0.12 : 0.3; const mx = (vx1 - vx0) * mg; const my = (vy1 - vy0) * mg
+  const mg = prefs.lite ? 0.08 : 0.18; const mx = (vx1 - vx0) * mg; const my = (vy1 - vy0) * mg
   const near = (l: Lot) => l.x > vx0 - mx - (l.w ?? 10) && l.x < vx1 + mx + (l.w ?? 10) && (l.bottom ?? l.y) > vy0 - my && (l.bottom ?? l.y) < vy1 + my + 30
   return (
     <div ref={box} className={`relative flex-1 overflow-hidden ${kit ? 'bg-[#6E8F50]' : 'bg-[#8FA3B5]'} touch-none select-none`} style={{ overscrollBehavior: 'none' }}>

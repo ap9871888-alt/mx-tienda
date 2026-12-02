@@ -3,7 +3,10 @@ import { useSyncExternalStore } from 'react'
 
 export interface Prefs { labels: boolean; traffic: number; petals: boolean; lite?: boolean; autoPause?: boolean }
 const KEY = 'tienda-mx-prefs'
-let prefs: Prefs = (() => { try { return { labels: true, traffic: 1, petals: true, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') } } catch { return { labels: true, traffic: 1, petals: true } } })()
+// en iPhone el navegador tiene poca memoria: el juego arranca en modo ligero (se puede quitar en Ajustes)
+const IOS = typeof navigator !== 'undefined' && /iPhone|iPod/.test(navigator.userAgent)
+const DEF: Prefs = { labels: true, traffic: IOS ? 0.5 : 1, petals: !IOS, lite: IOS }
+let prefs: Prefs = (() => { try { return { ...DEF, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') } } catch { return DEF } })()
 const subs = new Set<() => void>()
 export const getPrefs = () => prefs
 export function setPrefs (p: Partial<Prefs>) {
